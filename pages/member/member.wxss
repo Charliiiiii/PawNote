@@ -1,0 +1,78 @@
+.page {
+  padding: 28rpx 28rpx 48rpx;
+}
+
+.intro {
+  font-size: 26rpx;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 28rpx;
+}
+
+.plan {
+  margin-bottom: 20rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan.hot {
+  border: 2rpx solid rgba(196, 92, 62, 0.45);
+}
+
+.badge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: linear-gradient(135deg, #d4694f, #c45c3e);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 8rpx 20rpx;
+  border-bottom-left-radius: 16rpx;
+}
+
+.plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12rpx;
+}
+
+.plan-name {
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.plan-price {
+  font-size: 40rpx;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.unit {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.plan-desc {
+  font-size: 24rpx;
+  color: var(--ink-muted);
+}
+
+.rights {
+  margin-top: 16rpx;
+}
+
+.r-title {
+  font-size: 28rpx;
+  font-weight: 800;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.r-line {
+  font-size: 24rpx;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: 10rpx;
+}

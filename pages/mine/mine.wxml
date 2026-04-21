@@ -1,0 +1,29 @@
+<view class="page safe-bottom">
+  <view class="header card">
+    <text class="brand">宠记 PawNote</text>
+    <text class="sub">记得它的每一天</text>
+  </view>
+
+  <view class="card vip" bindtap="goMember">
+    <view class="vip-row">
+      <text class="vip-tag">{{user.isVip ? '会员' : '免费版'}}</text>
+      <text class="vip-more">权益与开通 ›</text>
+    </view>
+    <text class="vip-expire" wx:if="{{user.isVip && expireText}}">{{expireText}}</text>
+    <text class="vip-expire" wx:else>免费版最多 3 只宠物；会员不限量并含导出等权益</text>
+  </view>
+
+  <view class="card cell" bindtap="requestSubscribe">
+    <text>订阅消息提醒</text>
+    <text class="cell-extra">{{user.subscribeAccepted ? '已授权' : '未授权'}} ›</text>
+  </view>
+
+  <view class="card cell" bindtap="goExport">
+    <text>数据导出</text>
+    <text class="cell-extra">会员功能 ›</text>
+  </view>
+
+  <view class="tip">
+    <text>订阅消息需在公众平台配置模板 ID，并在代码中填入 tmplIds。</text>
+  </view>
+</view>

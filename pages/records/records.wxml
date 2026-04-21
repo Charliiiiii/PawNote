@@ -1,0 +1,47 @@
+<view class="page safe-bottom">
+  <view class="tabs">
+    <view
+      class="tab {{tab === 'w' ? 'on' : ''}}"
+      data-t="w"
+      bindtap="switchTab"
+    >体重</view>
+    <view
+      class="tab {{tab === 'v' ? 'on' : ''}}"
+      data-t="v"
+      bindtap="switchTab"
+    >疫苗 / 驱虫</view>
+    <view
+      class="tab {{tab === 'p' ? 'on' : ''}}"
+      data-t="p"
+      bindtap="switchTab"
+    >便便</view>
+  </view>
+
+  <view class="hint" wx:if="{{!pet}}">请先在首页添加并选择宠物</view>
+
+  <block wx:else>
+    <view wx:if="{{tab === 'w'}}" class="panel">
+      <navigator url="/pages/weight/weight" class="link-card card">
+        <text class="link-title">体重记录</text>
+        <text class="link-desc">查看历史、统计与完整录入</text>
+        <text class="link-arrow">›</text>
+      </navigator>
+    </view>
+
+    <view wx:if="{{tab === 'v'}}" class="panel">
+      <navigator url="/pages/vaccine/vaccine" class="link-card card">
+        <text class="link-title">疫苗与驱虫</text>
+        <text class="link-desc">管理接种与下次提醒</text>
+        <text class="link-arrow">›</text>
+      </navigator>
+    </view>
+
+    <view wx:if="{{tab === 'p'}}" class="panel">
+      <navigator url="/pages/poop/poop" class="link-card card">
+        <text class="link-title">便便记录</text>
+        <text class="link-desc">日历视图 · 健康观察</text>
+        <text class="link-arrow">›</text>
+      </navigator>
+    </view>
+  </block>
+</view>

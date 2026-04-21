@@ -1,0 +1,35 @@
+<view class="page safe-bottom">
+  <view class="card">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{avatar}}" class="preview" src="{{avatar}}" mode="aspectFill" />
+      <view wx:else class="preview ph">上传头像</view>
+    </button>
+
+    <input class="inp" placeholder="名字 *" value="{{name}}" bindinput="onName" maxlength="20" />
+
+    <picker mode="selector" range="{{types}}" value="{{typeIndex}}" bindchange="onType">
+      <view class="row">类型：{{types[typeIndex]}}</view>
+    </picker>
+
+    <picker mode="selector" range="{{breeds}}" value="{{breedIndex}}" bindchange="onBreed">
+      <view class="row">品种：{{breeds[breedIndex]}}</view>
+    </picker>
+
+    <picker mode="date" value="{{birthday}}" end="{{today}}" bindchange="onBirth">
+      <view class="row">生日 *：{{birthday}}</view>
+    </picker>
+
+    <picker mode="selector" range="{{genders}}" value="{{genderIndex}}" bindchange="onGender">
+      <view class="row">性别：{{genders[genderIndex]}}</view>
+    </picker>
+
+    <input class="inp" type="digit" placeholder="当前体重 kg（可选）" value="{{weight}}" bindinput="onWeight" />
+
+    <view class="row switch-row">
+      <text>已绝育</text>
+      <switch checked="{{isNeutered}}" bindchange="onNeu" />
+    </view>
+
+    <button class="btn-primary submit" bindtap="submit">保存</button>
+  </view>
+</view>

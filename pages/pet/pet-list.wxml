@@ -1,0 +1,22 @@
+<view class="page safe-bottom">
+  <view wx:if="{{!pets.length}}" class="empty-hint">暂无宠物，请先添加</view>
+
+  <view
+    class="card row {{item._id === currentId ? 'active' : ''}}"
+    wx:for="{{pets}}"
+    wx:key="_id"
+    data-id="{{item._id}}"
+    bindtap="select"
+  >
+    <image wx:if="{{item.avatar}}" class="av" src="{{item.avatar}}" mode="aspectFill" />
+    <view wx:else class="av ph">爪</view>
+    <view class="meta">
+      <text class="n">{{item.name}}</text>
+      <text class="s">{{item.type}} · {{item.breed}}</text>
+    </view>
+    <text wx:if="{{item._id === currentId}}" class="tick">✓</text>
+  </view>
+
+  <button class="btn-primary add" bindtap="add">＋ 添加宠物</button>
+  <button class="btn-ghost edit" bindtap="editCurrent" wx:if="{{currentId}}">编辑当前宠物</button>
+</view>

@@ -1,0 +1,9 @@
+@import "./pet-add.wxss";
+
+.btn-del {
+  margin-top: 24rpx;
+  background: transparent;
+  color: var(--warn);
+  font-size: 28rpx;
+  border: none;
+}

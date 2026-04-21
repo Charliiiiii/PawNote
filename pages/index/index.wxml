@@ -1,0 +1,89 @@
+<view class="page safe-bottom">
+
+  <view wx:if="{{!pet}}" class="card empty-card">
+    <text class="empty-title">还没有宠物档案</text>
+    <text class="empty-sub">添加第一只毛孩子，开始记录成长</text>
+    <button class="btn-primary add-first" bindtap="goAddPet">添加宠物</button>
+  </view>
+
+  <block wx:else>
+    <view class="card profile" bindtap="goPetList">
+      <view class="profile-row">
+        <image wx:if="{{pet.avatar}}" class="avatar" src="{{pet.avatar}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-ph">爪</view>
+        <view class="profile-meta">
+          <text class="pet-name">{{pet.name}}</text>
+          <text class="pet-sub">{{pet.type}} · {{pet.breed || '未知品种'}}</text>
+          <text class="pet-sub">年龄 {{ageText}} · 最新体重 {{latestWeight}}</text>
+        </view>
+        <text class="chev">›</text>
+      </view>
+    </view>
+
+    <view class="section-title">体重趋势</view>
+    <view class="card chart-card">
+      <weight-chart petId="{{pet._id}}" rawList="{{weights}}" />
+    </view>
+
+    <view class="section-title">下次提醒</view>
+    <view class="remind-list" wx:if="{{remindList.length}}">
+      <view
+        class="card remind {{item.urgent ? 'urgent' : ''}}"
+        wx:for="{{remindList}}"
+        wx:key="_id"
+        bindtap="goVaccine"
+      >
+        <view class="remind-row">
+          <text class="remind-icon">{{item.urgent ? '⚠️' : '📅'}}</text>
+          <view class="remind-body">
+            <text class="remind-type">{{item.typeLabel}}</text>
+            <text class="remind-line">上次 {{item.lastDate}} · {{item.name}}</text>
+            <text class="remind-next">下次 {{item.nextDate}}</text>
+          </view>
+          <text class="remind-days">{{item.daysText}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="card remind-empty" bindtap="goVaccine">
+      <text>暂无驱虫/疫苗计划，去添加记录</text>
+    </view>
+
+    <view class="quick-row">
+      <button class="btn-primary quick-btn" bindtap="openQuickWeight">快捷记体重</button>
+      <button class="btn-ghost more-btn" bindtap="goWeight">查看更多</button>
+    </view>
+  </block>
+
+  <view class="fab-area">
+    <button class="fab" bindtap="openQuickWeight">＋</button>
+  </view>
+</view>
+
+<view class="modal-mask" wx:if="{{showQuick}}" catchtouchmove="noop">
+  <view class="modal" catchtap="noop">
+    <text class="modal-title">记录体重</text>
+    <picker mode="date" value="{{quickDate}}" end="{{today}}" bindchange="onQuickDate">
+      <view class="picker-line">日期：{{quickDate}}</view>
+    </picker>
+    <view class="preset-row">
+      <text
+        wx:for="{{presets}}"
+        wx:key="*this"
+        class="preset"
+        data-w="{{item}}"
+        bindtap="applyPreset"
+      >{{item}} kg</text>
+    </view>
+    <input
+      class="weight-input"
+      type="digit"
+      placeholder="输入体重 kg"
+      value="{{quickVal}}"
+      bindinput="onQuickInput"
+    />
+    <view class="modal-actions">
+      <button class="btn-ghost" bindtap="closeQuick">取消</button>
+      <button class="btn-primary" bindtap="saveQuick">保存</button>
+    </view>
+  </view>
+</view>

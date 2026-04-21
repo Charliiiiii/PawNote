@@ -1,0 +1,61 @@
+/** 宠记 — 温暖纸感 + 陶土点缀，避免通用紫渐变 */
+page {
+  --bg-page: #f5efe6;
+  --bg-card: #fdf8f3;
+  --ink: #3d2914;
+  --ink-muted: #8b7355;
+  --accent: #c45c3e;
+  --accent-soft: rgba(196, 92, 62, 0.12);
+  --sage: #5a8f7b;
+  --warn: #c94c4c;
+  --radius-lg: 28rpx;
+  --radius-md: 20rpx;
+  --shadow: 0 12rpx 40rpx rgba(61, 41, 20, 0.08);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg-page);
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 28rpx 32rpx;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #d4694f 0%, #c45c3e 100%);
+  color: #fff;
+  border-radius: 999rpx;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-ghost {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999rpx;
+  border: none;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 20rpx;
+}
+
+.empty-hint {
+  text-align: center;
+  color: var(--ink-muted);
+  padding: 48rpx 24rpx;
+  font-size: 26rpx;
+}

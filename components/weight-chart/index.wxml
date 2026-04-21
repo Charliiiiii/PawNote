@@ -1,0 +1,15 @@
+<view class="chart-wrap">
+  <view class="chart-toolbar">
+    <text class="seg {{range === 7 ? 'on' : ''}}" data-r="7" bindtap="onRange">近7天</text>
+    <text class="seg {{range === 30 ? 'on' : ''}}" data-r="30" bindtap="onRange">近30天</text>
+  </view>
+  <canvas
+    wx:if="{{points.length}}"
+    type="2d"
+    id="cvs"
+    class="cvs"
+    bindtouchend="onTouchEnd"
+  />
+  <view wx:else class="chart-empty">暂无体重数据，快去记录吧</view>
+  <view wx:if="{{tip}}" class="chart-tip">{{tip}}</view>
+</view>

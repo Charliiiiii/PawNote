@@ -1,0 +1,64 @@
+.page {
+  padding: 24rpx 28rpx 48rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  position: relative;
+}
+
+.row.active {
+  border: 2rpx solid rgba(196, 92, 62, 0.5);
+}
+
+.av {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 28rpx;
+  margin-right: 20rpx;
+  background: #e8ddd4;
+}
+
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #8b7355;
+  font-weight: 700;
+}
+
+.meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.n {
+  font-size: 32rpx;
+  font-weight: 800;
+  display: block;
+}
+
+.s {
+  font-size: 24rpx;
+  color: var(--ink-muted);
+  margin-top: 6rpx;
+}
+
+.tick {
+  font-size: 32rpx;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.add {
+  margin-top: 32rpx;
+  font-size: 28rpx;
+}
+
+.edit {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+}

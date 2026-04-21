@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "宠记",
+  "usingComponents": {
+    "weight-chart": "/components/weight-chart/index"
+  }
+}

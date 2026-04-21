@@ -1,0 +1,4 @@
+{
+  "desc": "宠记 PawNote",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

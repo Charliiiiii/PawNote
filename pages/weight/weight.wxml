@@ -1,0 +1,43 @@
+<view class="page safe-bottom">
+  <view wx:if="{{!pet}}" class="empty-hint">暂无当前宠物，请返回首页添加</view>
+
+  <block wx:else>
+    <view class="card stats" wx:if="{{stats.count}}">
+      <text class="stats-line">共 {{stats.count}} 条 · 最高 {{stats.max}} kg · 最低 {{stats.min}} kg · 平均 {{stats.avg}} kg</text>
+    </view>
+
+    <view class="card form">
+      <text class="form-label">新增记录</text>
+      <picker mode="date" value="{{formDate}}" end="{{today}}" bindchange="onFormDate">
+        <view class="form-row">日期 {{formDate}}</view>
+      </picker>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="体重 (kg)"
+        value="{{formWeight}}"
+        bindinput="onFormWeight"
+      />
+      <input
+        class="form-input"
+        placeholder="备注（可选）"
+        value="{{formNote}}"
+        bindinput="onFormNote"
+      />
+      <button class="btn-primary save-one" bindtap="saveForm">保存</button>
+    </view>
+
+    <view class="section-title">历史记录</view>
+    <view wx:if="{{!list.length}}" class="empty-hint">暂无记录</view>
+    <view class="list">
+      <view class="row card" wx:for="{{list}}" wx:key="_id">
+        <view class="row-main">
+          <text class="row-date">{{item.date}}</text>
+          <text class="row-w">{{item.weight}} kg</text>
+          <text class="row-note" wx:if="{{item.note}}">{{item.note}}</text>
+        </view>
+        <text class="row-del" data-id="{{item._id}}" bindtap="confirmDel">删除</text>
+      </view>
+    </view>
+  </block>
+</view>

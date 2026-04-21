@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/records/records",
+    "pages/mine/mine",
+    "pages/weight/weight",
+    "pages/vaccine/vaccine",
+    "pages/poop/poop",
+    "pages/pet/pet-add",
+    "pages/pet/pet-edit",
+    "pages/pet/pet-list",
+    "pages/member/member"
+  ],
+  "window": {
+    "navigationBarTitleText": "宠记",
+    "navigationBarBackgroundColor": "#FDF8F3",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5EFE6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8B7355",
+    "selectedColor": "#C45C3E",
+    "backgroundColor": "#FDF8F3",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "记录",
+        "iconPath": "assets/tab-record.png",
+        "selectedIconPath": "assets/tab-record-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tab-mine.png",
+        "selectedIconPath": "assets/tab-mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

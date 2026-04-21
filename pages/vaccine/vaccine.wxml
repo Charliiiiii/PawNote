@@ -1,0 +1,48 @@
+<view class="page safe-bottom">
+  <view wx:if="{{!pet}}" class="empty-hint">请先添加宠物并在首页选择</view>
+
+  <block wx:else>
+    <view class="card form">
+      <text class="form-title">{{editId ? '编辑' : '添加'}}记录</text>
+      <picker mode="selector" range="{{typeLabels}}" value="{{typeIndex}}" bindchange="onTypePick">
+        <view class="form-row">类型：{{typeLabels[typeIndex]}}</view>
+      </picker>
+      <input class="form-input" placeholder="药品 / 疫苗名称" value="{{vName}}" bindinput="onName" />
+      <picker mode="date" value="{{vLast}}" end="{{today}}" bindchange="onLast">
+        <view class="form-row">上次日期：{{vLast}}</view>
+      </picker>
+      <block wx:if="{{isVaccine}}">
+        <view class="form-tip">疫苗默认间隔 365 天</view>
+      </block>
+      <block wx:else>
+        <picker mode="selector" range="{{intervalLabels}}" value="{{intervalIndex}}" bindchange="onIntervalPick">
+          <view class="form-row">驱虫间隔：{{intervalLabels[intervalIndex]}}</view>
+        </picker>
+      </block>
+      <picker mode="date" value="{{vNext}}" start="{{today}}" bindchange="onNext">
+        <view class="form-row">下次日期：{{vNext}}（可改）</view>
+      </picker>
+      <input class="form-input" placeholder="备注（可选）" value="{{vNote}}" bindinput="onNote" />
+      <view class="form-btns">
+        <button class="btn-ghost" wx:if="{{editId}}" bindtap="cancelEdit">取消编辑</button>
+        <button class="btn-primary" bindtap="saveV">保存</button>
+      </view>
+    </view>
+
+    <view class="section-title">计划列表</view>
+    <view wx:if="{{!vlist.length}}" class="empty-hint">暂无记录</view>
+    <view class="vrow card {{item.overdue ? 'overdue' : ''}}" wx:for="{{vlist}}" wx:key="_id">
+      <view class="vrow-top">
+        <text class="vtype">{{item.type}}</text>
+        <text class="vnext {{item.overdue ? 'bad' : ''}}">下次 {{item.nextDate}}</text>
+      </view>
+      <text class="vname">{{item.name || '未命名'}}</text>
+      <text class="vsub">上次 {{item.lastDate}} · 间隔 {{item.interval}} 天</text>
+      <view class="vactions">
+        <text class="link" data-id="{{item._id}}" bindtap="onEdit">编辑</text>
+        <text class="link" data-id="{{item._id}}" bindtap="onDone">已完成</text>
+        <text class="link danger" data-id="{{item._id}}" bindtap="onDel">删除</text>
+      </view>
+    </view>
+  </block>
+</view>

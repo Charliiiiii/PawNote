@@ -1,0 +1,45 @@
+<view class="page safe-bottom">
+  <view wx:if="{{!pet}}" class="empty-hint">请先添加宠物</view>
+
+  <block wx:else>
+    <view class="card quick">
+      <text class="q-title">今日排便</text>
+      <view class="q-btns">
+        <view
+          class="q-item {{todayStatus === item.k ? 'on' : ''}}"
+          wx:for="{{statuses}}"
+          wx:key="k"
+          data-k="{{item.k}}"
+          bindtap="setToday"
+        >
+          <text class="q-emoji">{{item.icon}}</text>
+          <text class="q-label">{{item.label}}</text>
+        </view>
+      </view>
+      <text wx:if="{{warnText}}" class="warn">{{warnText}}</text>
+    </view>
+
+    <view class="section-title">{{ym}} 日历</view>
+    <view class="cal-head">
+      <text class="cal-nav" bindtap="prevM">‹</text>
+      <text class="cal-title">{{ym}}</text>
+      <text class="cal-nav" bindtap="nextM">›</text>
+    </view>
+    <view class="week-row">
+      <text class="wd" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="grid">
+      <view
+        class="cell {{item.empty ? 'empty' : ''}} {{item.dot}}"
+        wx:for="{{cells}}"
+        wx:key="idx"
+        wx:for-index="idx"
+        data-d="{{item.d}}"
+        bindtap="onCell"
+      >
+        <text wx:if="{{!item.empty}}" class="cell-n">{{item.day}}</text>
+      </view>
+    </view>
+    <text class="legend">图例：绿·正常 黄·观察 橙·异常 红·紧急</text>
+  </block>
+</view>
